@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Interaktif - Genre Musik</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6a5acd;
+      --primary-dark: #5642c5;
+      --secondary: #ff6b6b;
+      --accent: #6b48ff;
+      --light: #f4f4f9;
+      --dark: #333;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --error: #f44336;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f5 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .intro p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-image {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+    
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .card:hover .card-image img {
+      transform: scale(1.1);
+    }
+    
+    .card-content {
+      padding: 20px;
+    }
+    
+    .card-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    
+    .card-desc {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .card-button {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: white;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .card-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .popup.active {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .popup-content {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    
+    .popup.active .popup-content {
+      transform: scale(1);
+    }
+    
+    .popup-header {
+      padding: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .popup-title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    .close-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .close-btn:hover {
+      transform: rotate(90deg);
+    }
+    
+    .popup-body {
+      padding: 20px;
+    }
+    
+    .popup-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .popup-desc {
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .popup-audio {
+      width: 100%;
+      margin: 15px 0;
+      border-radius: 5px;
+    }
+    
+    .characteristics {
+      margin-top: 20px;
+    }
+    
+    .characteristics h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    
+    .characteristics ul {
+      padding-left: 20px;
+    }
+    
+    .characteristics li {
+      margin-bottom: 8px;
+    }
+    
+    .quiz {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      margin-top: 40px;
+    }
+    
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    
+    .quiz-title {
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    .quiz-instructions {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .quiz-audio-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    .quiz-audio {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 5px;
+    }
+    
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .quiz-option {
+      padding: 15px;
+      background: var(--light);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .quiz-option:hover {
+      background: #e8e8f5;
+      transform: translateY(-3px);
+    }
+    
+    .quiz-option.correct {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+    
+    .quiz-option.incorrect {
+      background: var(--error);
+      color: white;
+      border-color: var(--error);
+    }
+    
+    .quiz-feedback {
+      text-align: center;
+      font-weight: bold;
+      min-height: 24px;
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    
+    .quiz-feedback.correct {
+      background: rgba(76, 175, 80, 0.1);
+      color: var(--success);
+    }
+    
+    .quiz-feedback.incorrect {
+      background: rgba(244, 67, 54, 0.1);
+      color: var(--error);
+    }
+    
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+    
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .score-label {
+      font-weight: bold;
+    }
+    
+    .score-value {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .quiz-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .quiz-button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .quiz-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .quiz-button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      
+      .quiz-options {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .quiz-controls {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .popup-content {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-music"></i> Media Pembelajaran Interaktif: Genre Musik (Fase E)</h1>
+  </header>
+
+  <div class="container">
+    <div class="intro">
+      <h2>Selamat Datang di Dunia Genre Musik!</h2>
+      <p>Jelajahi berbagai genre musik yang berbeda, pelajari karakteristiknya, dan uji pengetahuanmu dengan kuis interaktif. Klik pada kartu genre untuk mempelajari lebih lanjut.</p>
+    </div>
+
+    <!-- Galeri Genre -->
+    <div class="gallery">
+      <div class="card" onclick="showPopup('Pop', 'Musik pop adalah genre musik yang bersifat populer dan biasanya menarik untuk khalayak umum. Musik ini memiliki melodi yang mudah diingat, lirik sederhana, dan sering menjadi hits di tangga lagu.', 'https://upload.wikimedia.org/wikipedia/commons/5/56/Pop_music_concert.jpg', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')">
+        <div class="card-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Pop_music_concert.jpg" alt="Pop">
+        </div>
+        <div class="card-content">
+          <div class="card-title">Pop</div>
+          <div class="card-desc">Musik pop memiliki melodi mudah diingat, lirik sederhana, dan populer di kalangan masyarakat.</div>
+          <div class="card-button">Pelajari Lebih Lanjut</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPopup('Rock', 'Musik rock adalah genre musik yang berkembang dari rock and roll pada tahun 1950-an. Genre ini ditandai dengan penggunaan gitar elektrik, drum yang kuat, dan energi tinggi dalam penampilannya.', 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Rock_concert.jpg', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3')">
+        <div class="card-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Rock_concert.jpg" alt="Rock">
+        </div>
+        <div class="card-content">
+          <div class="card-title">Rock</div>
+          <div class="card-desc">Musik rock ditandai dengan gitar elektrik, drum kuat, dan energi yang tinggi.</div>
+          <div class="card-button">Pelajari Lebih Lanjut</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPopup('Jazz', 'Jazz adalah genre musik yang berasal dari komunitas Afrika-Amerika di New Orleans, Amerika Serikat, pada akhir abad ke-19 dan awal abad ke-20. Jazz ditandai dengan improvisasi, sinkopasi, dan ritme yang kompleks.', 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Jazz_band_performance.jpg', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3')">
+        <div class="card-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Jazz_band_performance.jpg" alt="Jazz">
+        </div>
+        <div class="card-content">
+          <div class="card-title">Jazz</div>
+          <div class="card-desc">Jazz memiliki improvisasi, harmoni kompleks, dan sering dimainkan dengan saksofon.</div>
+          <div class="card-button">Pelajari Lebih Lanjut</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPopup('Dangdut', 'Dangdut adalah genre musik populer Indonesia yang memiliki akar dari musik Melayu, India, dan Arab. Dangdut dikenal dengan irama gendang yang khas dan cengkok vokal yang khas.', 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Dangdut_concert.jpg', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3')">
+        <div class="card-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Dangdut_concert.jpg" alt="Dangdut">
+        </div>
+        <div class="card-content">
+          <div class="card-title">Dangdut</div>
+          <div class="card-desc">Dangdut adalah musik khas Indonesia dengan irama gendang dan cengkok vokal khas.</div>
+          <div class="card-button">Pelajari Lebih Lanjut</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPopup('Hip Hop', 'Hip hop adalah genre musik yang berkembang sebagai bagian dari budaya hip hop, yang dicirikan oleh empat elemen: MCing (rap), DJing (scratching dengan turntable), breakdancing, dan graffiti.', 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Hip_hop_music_performance.jpg', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3')">
+        <div class="card-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Hip_hop_music_performance.jpg" alt="Hip Hop">
+        </div>
+        <div class="card-content">
+          <div class="card-title">Hip Hop</div>
+          <div class="card-desc">Hip hop ditandai dengan beat yang kuat, rap, dan lirik yang sering kali bercerita tentang kehidupan sehari-hari.</div>
+          <div class="card-button">Pelajari Lebih Lanjut</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPopup('Klasik', 'Musik klasik mengacu pada seni musik yang berakar dari tradisi Barat, musik gereja, dan musik sekuler. Musik klasik mencakup periode dari abad ke-9 hingga abad ke-21.', 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Classical_music_performance.jpg', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3')">
+        <div class="card-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Classical_music_performance.jpg" alt="Klasik">
+        </div>
+        <div class="card-content">
+          <div class="card-title">Klasik</div>
+          <div class="card-desc">Musik klasik memiliki struktur yang kompleks, menggunakan alat musik orkestra, dan sering kali tanpa amplifier.</div>
+          <div class="card-button">Pelajari Lebih Lanjut</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup Info -->
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <div class="popup-header">
+          <div class="popup-title" id="genreTitle"></div>
+          <button class="close-btn" onclick="closePopup()">×</button>
+        </div>
+        <div class="popup-body">
+          <img class="popup-image" id="genreImage" src="" alt="">
+          <p class="popup-desc" id="genreDesc"></p>
+          
+          <div class="characteristics">
+            <h3>Ciri Khas:</h3>
+            <ul id="genreCharacteristics">
+            </ul>
+          </div>
+          
+          <h3>Dengarkan Contoh:</h3>
+          <audio class="popup-audio" id="genreAudio" controls></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Interaktif -->
+    <div class="quiz">
+      <div class="quiz-header">
+        <div class="quiz-title"><i class="fas fa-question-circle"></i> Quiz: Tebak Genre Musik</div>
+        <p class="quiz-instructions">Dengarkan audio, lalu pilih genre yang benar!</p>
+      </div>
+      
+      <div class="quiz-audio-container">
+        <audio class="quiz-audio" id="quizAudio" controls></audio>
+      </div>
+      
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer('Pop')">Pop</div>
+        <div class="quiz-option" onclick="checkAnswer('Rock')">Rock</div>
+        <div class="quiz-option" onclick="checkAnswer('Jazz')">Jazz</div>
+        <div class="quiz-option" onclick="checkAnswer('Dangdut')">Dangdut</div>
+        <div class="quiz-option" onclick="checkAnswer('Hip Hop')">Hip Hop</div>
+        <div class="quiz-option" onclick="checkAnswer('Klasik')">Klasik</div>
+      </div>
+      
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      
+      <div class="quiz-controls">
+        <div class="scoreboard">
+          <span class="score-label">Skor:</span>
+          <span class="score-value" id="score">0</span>
+          <span class="score-label">Soal ke-<span id="currentQ">1</span> dari <span id="totalQ">5</span></span>
+        </div>
+        
+        <div class="quiz-buttons">
+          <button class="quiz-button" id="nextBtn" onclick="nextQuestion()">Soal Berikutnya <i class="fas fa-arrow-right"></i></button>
+          <button class="quiz-button" id="restartBtn" onclick="restartQuiz()"><i class="fas fa-redo"></i> Ulang Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data Genre
+    const genreData = {
+      'Pop': {
+        desc: 'Musik pop adalah genre musik yang bersifat populer dan biasanya menarik untuk khalayak umum. Musik ini memiliki melodi yang mudah diingat, lirik sederhana, dan sering menjadi hits di tangga lagu.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/5/56/Pop_music_concert.jpg',
+        audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+        characteristics: [
+          'Melodi mudah diingat dan catchy',
+          'Lirik sederhana dan relatable',
+          'Struktur lagu umum: verse-chorus-verse',
+          'Durasi lagu biasanya 3-4 menit',
+          'Sering menggunakan synthesizer dan drum machine'
+        ]
+      },
+      'Rock': {
+        desc: 'Musik rock adalah genre musik yang berkembang dari rock and roll pada tahun 1950-an. Genre ini ditandai dengan penggunaan gitar elektrik, drum yang kuat, dan energi tinggi dalam penampilannya.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Rock_concert.jpg',
+        audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+        characteristics: [
+          'Dominasi gitar elektrik dan drum set',
+          'Beat kuat dan energik',
+          'Biasanya menggunakan formasi band (gitar, bass, drum, vokal)',
+          'Lirik sering tentang pemberontakan atau isu sosial',
+          'Improvisasi dalam solo gitar'
+        ]
+      },
+      'Jazz': {
+        desc: 'Jazz adalah genre musik yang berasal dari komunitas Afrika-Amerika di New Orleans, Amerika Serikat, pada akhir abad ke-19 dan awal abad ke-20. Jazz ditandai dengan improvisasi, sinkopasi, dan ritme yang kompleks.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Jazz_band_performance.jpg',
+        audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+        characteristics: [
+          'Improvisasi sebagai elemen utama',
+          'Harmoni kompleks dan progresi chord',
+          'Sinkopasi dan swing rhythm',
+          'Sering menggunakan saxophone, trumpet, piano',
+          'Banyak subgenre seperti bebop, fusion, smooth jazz'
+        ]
+      },
+      'Dangdut': {
+        desc: 'Dangdut adalah genre musik populer Indonesia yang memiliki akar dari musik Melayu, India, dan Arab. Dangdut dikenal dengan irama gendang yang khas dan cengkok vokal yang khas.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Dangdut_concert.jpg',
+        audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+        characteristics: [
+          'Irama gendang yang khas (dang-dut-dang-dut)',
+          'Cengkok vokal khas Melayu/India',
+          'Sering menggunakan tabla, suling, dan mandolin',
+          'Lirik tentang kehidupan sehari-hari dan percintaan',
+          'Tarian yang khas sebagai bagian pertunjukan'
+        ]
+      },
+      'Hip Hop': {
+        desc: 'Hip hop adalah genre musik yang berkembang sebagai bagian dari budaya hip hop, yang dicirikan oleh empat elemen: MCing (rap), DJing (scratching dengan turntable), breakdancing, dan graffiti.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Hip_hop_music_performance.jpg',
+        audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+        characteristics: [
+          'Rap atau vokal yang diucapkan dengan ritme',
+          'Beat yang kuat dan repetitif',
+          'Sampling dari lagu lain',
+          'Lirik sering bercerita tentang kehidupan urban',
+          'Scratching dan turntablism'
+        ]
+      },
+      'Klasik': {
+        desc: 'Musik klasik mengacu pada seni musik yang berakar dari tradisi Barat, musik gereja, dan musik sekuler. Musik klasik mencakup periode dari abad ke-9 hingga abad ke-21.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Classical_music_performance.jpg',
+        audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+        characteristics: [
+          'Komposisi kompleks dengan notasi yang detail',
+          'Instrumen akustik orkestra',
+          'Dinamika dan tempo yang bervariasi',
+          'Bentuk musik seperti sonata, simfoni, concerto',
+          'Ditulis oleh komposer dan dimainkan sesuai partitur'
+        ]
+      }
+    };
+
+    // Data Quiz
+    const quizData = [
+      {genre: "Pop", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+      {genre: "Rock", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+      {genre: "Jazz", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"},
+      {genre: "Dangdut", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"},
+      {genre: "Hip Hop", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"},
+      {genre: "Klasik", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"}
+    ];
+    
+    let currentAnswer = "";
+    let score = 0;
+    let currentQ = 1;
+    const totalQ = 5;
+    let answered = false;
+
+    // Fungsi tampilkan popup
+    function showPopup(title, desc, imgUrl, audioUrl) {
+      document.getElementById('genreTitle').innerText = title;
+      document.getElementById('genreDesc').innerText = genreData[title].desc;
+      document.getElementById('genreImage').src = genreData[title].img;
+      document.getElementById('genreAudio').src = genreData[title].audio;
+      
+      // Set karakteristik
+      const characteristicsList = document.getElementById('genreCharacteristics');
+      characteristicsList.innerHTML = '';
+      genreData[title].characteristics.forEach(char => {
+        const li = document.createElement('li');
+        li.textContent = char;
+        characteristicsList.appendChild(li);
+      });
+      
+      document.getElementById('popup').classList.add('active');
+    }
+
+    function closePopup() {
+      document.getElementById('popup').classList.remove('active');
+      document.getElementById('genreAudio').pause();
+    }
+
+    // Mulai Quiz
+    function startQuiz() {
+      score = 0;
+      currentQ = 1;
+      answered = false;
+      document.getElementById('score').innerText = score;
+      document.getElementById('currentQ').innerText = currentQ;
+      document.getElementById('totalQ').innerText = totalQ;
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('restartBtn').style.display = 'none';
+      document.getElementById('quizFeedback').className = 'quiz-feedback';
+      document.getElementById('quizFeedback').innerText = '';
+      
+      // Reset opsi quiz
+      document.querySelectorAll('.quiz-option').forEach(option => {
+        option.className = 'quiz-option';
+      });
+      
+      nextQuestion();
+    }
+
+    // Tampilkan soal baru
+    function nextQuestion() {
+      if(currentQ > totalQ) {
+        endQuiz();
+        return;
+      }
+      
+      answered = false;
+      const random = quizData[Math.floor(Math.random() * quizData.length)];
+      currentAnswer = random.genre;
+      document.getElementById('quizAudio').src = random.audio;
+      document.getElementById('quizFeedback').className = 'quiz-feedback';
+      document.getElementById('quizFeedback').innerText = '';
+      document.getElementById('nextBtn').style.display = 'none';
+      
+      // Reset opsi quiz
+      document.querySelectorAll('.quiz-option').forEach(option => {
+        option.className = 'quiz-option';
+      });
+    }
+
+    // Cek jawaban
+    function checkAnswer(choice) {
+      if (answered) return;
+      answered = true;
+      
+      const feedback = document.getElementById('quizFeedback');
+      const options = document.querySelectorAll('.quiz-option');
+      
+      if(choice === currentAnswer) {
+        feedback.innerHTML = "<i class='fas fa-check-circle'></i> Benar! Itu adalah musik " + currentAnswer;
+        feedback.className = 'quiz-feedback correct';
+        score++;
+        document.getElementById('score').innerText = score;
+        
+        // Tandai opsi yang benar
+        options.forEach(option => {
+          if (option.textContent === currentAnswer) {
+            option.classList.add('correct');
+          }
+        });
+      } else {
+        feedback.innerHTML = "<i class='fas fa-times-circle'></i> Salah! Jawaban benar adalah " + currentAnswer;
+        feedback.className = 'quiz-feedback incorrect';
+        
+        // Tandai opsi yang salah dan yang benar
+        options.forEach(option => {
+          if (option.textContent === choice) {
+            option.classList.add('incorrect');
+          }
+          if (option.textContent === currentAnswer) {
+            option.classList.add('correct');
+          }
+        });
+      }
+      
+      currentQ++;
+      document.getElementById('currentQ').innerText = currentQ > totalQ ? totalQ : currentQ;
+      
+      if (currentQ <= totalQ) {
+        document.getElementById('nextBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('nextBtn').style.display = 'none';
+        setTimeout(endQuiz, 2000);
+      }
+    }
+
+    // Akhiri Quiz
+    function endQuiz() {
+      const feedback = document.getElementById('quizFeedback');
+      feedback.innerHTML = "<i class='fas fa-trophy'></i> Quiz Selesai! Skor akhir kamu: " + score + " / " + totalQ;
+      feedback.className = 'quiz-feedback correct';
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('restartBtn').style.display = 'inline-block';
+    }
+
+    // Ulang Quiz
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    // Event listener untuk menutup popup ketika klik di luar konten
+    document.getElementById('popup').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePopup();
+      }
+    });
+
+    // Mulai quiz pertama kali
+    window.onload = startQuiz;
+  </script>
+</body>
+</html>
